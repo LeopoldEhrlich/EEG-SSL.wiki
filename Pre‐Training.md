@@ -17,7 +17,7 @@ A standard EEG preprocessing pipeline is used, with temporal frequency filtering
 # Encoders
 The encoders are based on [EEG decoding for datasets with heterogeneous electrode configurations using transfer learning graph neural networks, 2023](https://iopscience.iop.org/article/10.1088/1741-2552/ad09ff/meta)
 
-![Graph-Based dimensionality reduction](https://github.com/user-attachments/assets/21bbe137-d2ad-4dc4-b02b-0e9332c16c71)
+![Graph-Based dimensionality reduction](https://github.com/user-attachments/assets/f6da2e6a-4d2c-45f6-9c34-a4200afbb5d9)
 
 # Task Labeling
 Several processes are used in identifying likely spots where task switches occurred. First, a dip in the power of the alpha waves is often indicative of a lapse in focus, which can be interpreted as the end of one task. Secondly, ERPs are linked to specific cognitive processes, and both the P300 and the N400 ERPs may be present when a new task is started. Finally, information theory can be used to cluster EEG microstates, which can be seen as stable patterns of thought. These can all be combined to form a robust proxy for when transitions in one's focused on task occur.
