@@ -3,7 +3,7 @@ The pre training is the most important part of this, and is where all of our con
 
 First, [**preprocessing**](#Preprocessing), where the data is cleaned, with noise and artefacts being attenuated. 
 
-Next, this clean data is transformed. In parallel, [**encoders**](#Encoders) perform dimensionality reduction and [unsupervised task labeling](#Task_Labeling) identifies probable times where task switching occurred.
+Next, this clean data is transformed. In parallel, [**encoders**](#Encoders) perform dimensionality reduction and [**task labeling**](#Task_Labeling) identifies probable times where task switching occurred.
 
 Finally, a [**contrastive loss**](#Contrastive_Loss) is used to pre-train the model on our transformed data.
 
