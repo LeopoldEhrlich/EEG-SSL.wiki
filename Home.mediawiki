@@ -4,4 +4,4 @@ This wiki describes the overall structure of our architecture and details our in
 
 See [Project Overview](https://github.com/LeopoldEhrlich/EEG-SSL/wiki/Project-Overview) for a description of our project, detailing our motivations, goals, and contributions.
 
-See [[Pre\-Training]] to see the broad data flow of our proposed methodology.
+See [[Pre&dash Training]] to see the broad data flow of our proposed methodology.
