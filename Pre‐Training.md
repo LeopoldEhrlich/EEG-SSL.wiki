@@ -23,8 +23,6 @@ The reduction itself has three phase. First, the time series of each electrode i
 
 ![Graph-Based dimensionality reduction](https://github.com/user-attachments/assets/f6da2e6a-4d2c-45f6-9c34-a4200afbb5d9)
 
-Once this graph-based dimensionality reduction is performed, the final encoder layer
-
 # Task Labeling
 Several processes are used in identifying likely spots where task switches occurred. First, a dip in the power of the alpha waves is often indicative of a lapse in focus, which can be interpreted as the end of one task. Secondly, ERPs are linked to specific cognitive processes, and both the P300 and the N400 ERPs may be present when a new task is started. Finally, information theory can be used to cluster EEG microstates, which can be seen as stable patterns of thought. These can all be combined to form a robust proxy for when transitions in one's focused on task occur.
 
