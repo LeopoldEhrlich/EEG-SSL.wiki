@@ -31,5 +31,6 @@ Several processes are used in identifying likely spots where task switches occur
 
 # Contrastive Loss
 
-The contrastive loss has the task of taking a sampling of embeddings from N different clusters, then reconstructing both the clusters and the order of the clusters. 
+The contrastive loss has the task of taking a sampling of embeddings from N different clusters, then reconstructing both the clusters and the order of the clusters.
 
+Our approach differs from that in BENDR by including this clustering alongside the ordering, rather than focusing solely on the ordering.
