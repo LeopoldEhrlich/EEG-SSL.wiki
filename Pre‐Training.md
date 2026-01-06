@@ -10,12 +10,16 @@ Finally, a [**contrastive loss**](#Contrastive_Loss) is used to pre-train the mo
 ![Pre-Train](https://github.com/user-attachments/assets/8e9b8c35-453f-47ce-934f-2e6c669fc57d)
 
 # Preprocessing
-A standard EEG preprocessing pipeline is used, with temporal frequency filtering and ICA-Based artefact rejection.
+A standard EEG preprocessing pipeline is used, with temporal frequency filtering and ICA-Based artefact rejection. We also resample to arrive at a unified sample rate of 256hz across all datasets.  
 
 ![Data Cleaning](https://github.com/user-attachments/assets/5d47f550-7ae6-489d-ad59-ffe60aa26a06)
 
 # Encoders
-The encoders are based on [EEG decoding for datasets with heterogeneous electrode configurations using transfer learning graph neural networks, 2023](https://iopscience.iop.org/article/10.1088/1741-2552/ad09ff/meta)
+Now, the encoder portion of this network creates the lower dimensional embeddings from the filtered dataset. These embeddings are the direct subject of optimization during pre-training, so that they are highly informative regarding. Our principal change from BENDR in this section is to use a more universal architecture for creating these embeddings, with encoders based on [EEG decoding for datasets with heterogeneous electrode configurations using transfer learning graph neural networks, 2023](https://iopscience.iop.org/article/10.1088/1741-2552/ad09ff/meta). This allows us to apply our encoder block to many different electrode configurations without truncating any data.
+
+The way this works is by constructing graph neural networks for each configuration, then applying a layer at the end that aligns each network's embeddings into the same latent space. 
+
+The reduction itself has three phase. First, the time series of each electrode is reduced by 1d convolutions. Next, a graph where each vertex is an electrode and each edge links spatially adjacent electrodes is constructed. Finally, a trained graph kernel is applied over the adjacency matrix.
 
 ![Graph-Based dimensionality reduction](https://github.com/user-attachments/assets/f6da2e6a-4d2c-45f6-9c34-a4200afbb5d9)
 
