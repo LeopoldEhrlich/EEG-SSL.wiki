@@ -10,18 +10,20 @@ Finally, a [**contrastive loss**](#Contrastive_Loss) is used to pre-train the mo
 ![Pre-Train](https://github.com/user-attachments/assets/8e9b8c35-453f-47ce-934f-2e6c669fc57d)
 
 # Preprocessing
-A standard EEG preprocessing pipeline is used, with temporal frequency filtering and ICA-Based artefact rejection. We also resample to arrive at a unified sample rate of 256hz across all datasets.  
+A standard EEG preprocessing pipeline is used, with temporal frequency filtering and ICA-Based artefact rejection.
 
 ![Data Cleaning](https://github.com/user-attachments/assets/5d47f550-7ae6-489d-ad59-ffe60aa26a06)
 
 # Encoders
-Now, the encoder portion of this network creates the lower dimensional embeddings from the filtered dataset. These embeddings are the direct subject of optimization during pre-training, so that they are highly informative regarding. Our principal change from BENDR in this section is to use a more universal architecture for creating these embeddings, with encoders based on [EEG decoding for datasets with heterogeneous electrode configurations using transfer learning graph neural networks, 2023](https://iopscience.iop.org/article/10.1088/1741-2552/ad09ff/meta). This allows us to apply our encoder block to many different electrode configurations without truncating any data.
+Now, the encoder portion of this network creates the embeddings from the filtered dataset. These embeddings are the direct subject of optimization during pre-training, so that they are highly informative regarding the underlying brain activity. The encoder block works by first performing a number of dimensionality reductions, including resampling to 256hz, then applying learned kernels with strides greater than one. Then, a transformer layer completes the embedding.
 
-The way this works is by constructing graph neural networks for each configuration, then applying a layer at the end that aligns each network's embeddings into the same latent space. 
+Our principal change from BENDR in this section is to use a more universal architecture for the dimensionality reduction, with encoders based on [EEG decoding for datasets with heterogeneous electrode configurations using transfer learning graph neural networks, 2023](https://iopscience.iop.org/article/10.1088/1741-2552/ad09ff/meta). This allows us to apply our encoder block to many different electrode configurations without truncating any data. The way this works is by constructing graph neural networks for each configuration, then applying a layer at the end that aligns each network's embeddings into the same latent space. 
 
 The reduction itself has three phase. First, the time series of each electrode is reduced by 1d convolutions. Next, a graph where each vertex is an electrode and each edge links spatially adjacent electrodes is constructed. Finally, a trained graph kernel is applied over the adjacency matrix.
 
 ![Graph-Based dimensionality reduction](https://github.com/user-attachments/assets/f6da2e6a-4d2c-45f6-9c34-a4200afbb5d9)
+
+Once this graph-based dimensionality reduction is performed, the final encoder layer
 
 # Task Labeling
 Several processes are used in identifying likely spots where task switches occurred. First, a dip in the power of the alpha waves is often indicative of a lapse in focus, which can be interpreted as the end of one task. Secondly, ERPs are linked to specific cognitive processes, and both the P300 and the N400 ERPs may be present when a new task is started. Finally, information theory can be used to cluster EEG microstates, which can be seen as stable patterns of thought. These can all be combined to form a robust proxy for when transitions in one's focused on task occur.
@@ -31,6 +33,4 @@ Several processes are used in identifying likely spots where task switches occur
 
 # Contrastive Loss
 
-The contrastive loss has the task of taking a sampling of embeddings from N different clusters, then reconstructing both the clusters and the order of the clusters.
-
-Our approach differs from that in BENDR by including this clustering alongside the ordering, rather than focusing solely on the ordering.
+The contrastive loss has the task of taking a sampling of embeddings from N different clusters, then reconstructing both the clusters and the order of the clusters. Our approach differs from that in BENDR by including this clustering alongside the ordering, rather than focusing solely on the ordering.
